@@ -126,13 +126,12 @@ El sistema funcionó de acuerdo con lo esperado. La Raspberry Pi recibió correc
 
 [link de video demostrativo:](https://youtube.com/shorts/yRi11xw1sNA?feature=share)
 
-**Imagen del circuito completo:**
-![image](https://github.com/user-attachments/assets/24ddb05e-6b8a-493a-ac0b-d7c5bcb18eeb)
-
 ## Conclusión:
 El protocolo UART demostró ser una solución eficaz y sencilla para la transmisión de datos entre microcontroladores y sistemas embebidos, como Arduino y Raspberry Pi, para garantizar un funcionamiento correcto, es fundamental asegurar la compatibilidad de los niveles de voltaje entre los dispositivos o utilizar los adaptadores adecuados cuando sea necesario.
 
+**Imagen del circuito completo:**
 
+![image](https://github.com/user-attachments/assets/24ddb05e-6b8a-493a-ac0b-d7c5bcb18eeb)
 
 
 

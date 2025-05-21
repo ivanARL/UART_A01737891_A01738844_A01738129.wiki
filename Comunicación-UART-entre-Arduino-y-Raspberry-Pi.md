@@ -64,17 +64,7 @@ ser = serial.Serial(
 )
 ```
 
-* Se establece la comunicación por el puerto /dev/ttyAMA0 (UART).
-
-* baudrate=9600: velocidad de transmisión (debe coincidir con el Arduino).
-
-* parity=PARITY_NONE: sin verificación de paridad.
-
-* stopbits=STOPBITS_ONE: un solo bit de parada.
-
-* bytesize=EIGHTBITS: cada mensaje tiene 8 bits de datos.
-
-* timeout=1: espera hasta 1 segundo por una línea de texto.
+Aquí se configura el canal UART. Se define el puerto /dev/ttyAMA0, usado en la Raspberry Pi para UART. La velocidad se fija en 9600 baudios, con 8 bits de datos, sin paridad, un bit de parada, y un tiempo de espera (timeout) de 1 segundo para la lectura
 
 ***
 ```python
@@ -84,6 +74,62 @@ mensajes = []
 Se crea una lista vacía para guardar los mensajes recibidos desde el Arduino.
 
 ***
+```python
+try:
+    while len(mensajes) < 7:
+        x = ser.readline().decode('utf-8').strip()
+        if x:
+            mensajes.append(x)
+```
+
+Se crea una lista vacía para guardar los mensajes recibidos desde el Arduino.
+
+***
+
+```python
+try:
+    while len(mensajes) < 7:
+        x = ser.readline().decode('utf-8').strip()
+        if x:
+            mensajes.append(x)
+```
+
+Dentro del bloque try, se inicia un bucle que espera recibir siete mensajes. En cada iteración, se lee una línea del puerto UART con ser.readline(), se decodifica desde bytes a texto (.decode('utf-8')) y se eliminan espacios y saltos de línea innecesarios (.strip()). Si la línea no está vacía, se guarda en la lista mensajes.
+
+***
+
+```python
+for m in mensajes:
+        print(m)
+        time.sleep(3)
+```
+
+Después de recibir los siete mensajes, se recorren con un ciclo for. Cada mensaje se imprime por consola con print(m), y se espera 3 segundos antes de mostrar el siguiente, usando time.sleep(3) para que cada mensaje sea claramente visible.
+
+***
+
+```python
+finally:
+    ser.close()
+```
+
+El bloque finally se ejecuta al final, sin importar si hubo errores o interrupciones. Se utiliza para cerrar el puerto serial con ser.close(), lo cual es una buena práctica para liberar recursos y evitar conflictos futuros en la comunicación UART.
+
+## Resultados:
+**Resultado esperado:**
+
+Se esperaba que la Raspberry Pi, actuando como receptor UART, recibiera de forma secuencial siete mensajes enviados por el Arduino y cada mensaje debía mostrarse en la pantalla con un intervalo de 3 segundos entre uno y otro, garantizando una lectura clara y ordenada.
+
+**Resultado obtenido:**
+
+El sistema funcionó de acuerdo con lo esperado. La Raspberry Pi recibió correctamente los siete mensajes enviados por el Arduino a través del puerto UART. Todos los mensajes fueron almacenados en una lista y posteriormente impresos en la consola, cada uno con una pausa de tres segundos. La comunicación se mantuvo estable durante toda la transmisión, sin pérdidas ni errores de sincronización.
+
+[link de video demostrativo:](https://youtube.com/shorts/yRi11xw1sNA?feature=share)
+
+## Conclusión:
+El protocolo UART demostró ser una solución eficaz y sencilla para la transmisión de datos entre microcontroladores y sistemas embebidos, como Arduino y Raspberry Pi, para garantizar un funcionamiento correcto, es fundamental asegurar la compatibilidad de los niveles de voltaje entre los dispositivos o utilizar los adaptadores adecuados cuando sea necesario.
+
+
 
 
 

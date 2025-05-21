@@ -125,6 +125,7 @@ Se esperaba que la Raspberry Pi, actuando como receptor UART, recibiera de forma
 El sistema funcionó de acuerdo con lo esperado. La Raspberry Pi recibió correctamente los siete mensajes enviados por el Arduino a través del puerto UART. Todos los mensajes fueron almacenados en una lista y posteriormente impresos en la consola, cada uno con una pausa de tres segundos. La comunicación se mantuvo estable durante toda la transmisión, sin pérdidas ni errores de sincronización.
 
 [link de video demostrativo:](https://youtube.com/shorts/yRi11xw1sNA?feature=share)
+
 **Imagen, del circuito completo:**
 ![image](https://github.com/user-attachments/assets/24ddb05e-6b8a-493a-ac0b-d7c5bcb18eeb)
 

@@ -126,7 +126,7 @@ El sistema funcionó de acuerdo con lo esperado. La Raspberry Pi recibió correc
 
 [link de video demostrativo:](https://youtube.com/shorts/yRi11xw1sNA?feature=share)
 
-**Imagen, del circuito completo:**
+**Imagen del circuito completo:**
 ![image](https://github.com/user-attachments/assets/24ddb05e-6b8a-493a-ac0b-d7c5bcb18eeb)
 
 ## Conclusión:
